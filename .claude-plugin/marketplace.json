@@ -1,0 +1,7 @@
+{
+  "name": "noor-tv",
+  "owner": { "name": "abobakralbokar" },
+  "plugins": [
+    { "name": "noor-tv", "source": "./", "description": "حصّن أجهزة العائلة: نظّف التلفزيون والجوال، اقفل اليوتيوب والألعاب، وحط مكتبة أطفال نقية بدون موسيقى", "version": "1.2.0" }
+  ]
+}

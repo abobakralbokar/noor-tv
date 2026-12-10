@@ -1,0 +1,12 @@
+noor-app/build/
+noor-app/app/build/
+noor-app/.gradle/
+noor-app/local.properties
+noor-app/app/src/kahf/res/raw/
+*.apk
+.DS_Store
+noor-app/app/src/*/res/raw/content.m4a
+kids-app/app/build/
+kids-app/.gradle/
+*/local.properties
+local.properties
