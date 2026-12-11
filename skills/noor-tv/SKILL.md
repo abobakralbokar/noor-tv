@@ -184,3 +184,9 @@ description: ينظّف تلفزيون أندرويد تي في أو قوقل ت
 - ما ترفع على مستودع ما لك صلاحية كتابة عليه → أنشئ تحت حساب المستخدم `gh repo create <user>/noor-tv --public --source=. --push`.
 - خطأ «did not receive expected object / index-pack failed» من كائن تالف موروث → ابنِ تاريخاً نظيفاً: `git checkout --orphan` ثم commit واحد ثم `push --force`.
 - تجاهل `local.properties` (فيه مسار SDK خاص بالجهاز) في `.gitignore`.
+
+### 15. تسجيل الشاشة التلقائي (بدل البث الحي)
+- **ليش:** أندرويد يقطع الشبكة عن الجهاز وهو نايم (Doze)، فالبث الحي ينقطع. الحل الأمتن: **نسجّل الشاشة محلياً وقت ما تكون شغّالة**، والفيديو يتحفظ على الماك.
+- **الأداة:** `scrcpy` (مو ws-scrcpy). `tools/live/record.sh <serial|ip:port> <label> [out]` يسجّل **فقط والشاشة صاحية**، كل فترة استخدام = مقطع `out/<label>/YYYY-MM-DD/HH-MM-SS.mp4`، بلا نافذة ولا صوت، ويعيد الاتصال لحاله (يفضّل عنوان Tailscale).
+- **خدمة دائمة:** `tools/live/install-recorder.sh <serial|ip:port> <label> [out]` يركّبها launchd تشتغل 24/7 وتسجّل تلقائياً. الإلغاء: `install-recorder.sh remove <label>`.
+- **مطبّات:** الأمر `scrcpy --no-window --no-audio --max-fps=10 --video-bit-rate=2M --record FILE`. التسجيل يبدأ بعد ثواني من إضاءة الشاشة (الجهاز يرجع للشبكة أول). المقطع يُقفل ويُحفظ لما تنطفي الشاشة أو ينقطع الجهاز.
