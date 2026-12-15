@@ -190,3 +190,12 @@ description: ينظّف تلفزيون أندرويد تي في أو قوقل ت
 - **الأداة:** `scrcpy` (مو ws-scrcpy). `tools/live/record.sh <serial|ip:port> <label> [out]` يسجّل **فقط والشاشة صاحية**، كل فترة استخدام = مقطع `out/<label>/YYYY-MM-DD/HH-MM-SS.mp4`، بلا نافذة ولا صوت، ويعيد الاتصال لحاله (يفضّل عنوان Tailscale).
 - **خدمة دائمة:** `tools/live/install-recorder.sh <serial|ip:port> <label> [out]` يركّبها launchd تشتغل 24/7 وتسجّل تلقائياً. الإلغاء: `install-recorder.sh remove <label>`.
 - **مطبّات:** الأمر `scrcpy --no-window --no-audio --max-fps=10 --video-bit-rate=2M --record FILE`. التسجيل يبدأ بعد ثواني من إضاءة الشاشة (الجهاز يرجع للشبكة أول). المقطع يُقفل ويُحفظ لما تنطفي الشاشة أو ينقطع الجهاز.
+
+### 16. سجل المواقع وحجبها (فلترة DNS — الأقوى والأثبت)
+- **ليش:** تاريخ المتصفح محمي (يحتاج روت) وينمسح بسهولة. فلترة DNS تعطي **سجل دائم بكل موقع يدخله الجهاز + حجب**، وتشتغل على أي شبكة، بلا روت ولا كيبل، وتثبت بعد إعادة التشغيل (إعداد على الجهاز نفسه).
+- **الأداة:** NextDNS (أو AdGuard DNS). الحساب للمستخدم (تسجيل في my.nextdns.io، مجاني)، ومنه ياخذ **معرّف الإعداد** (مثل `abc123`)، ويفعّل الحجب (Parental Control ← Pornography + الفئات)، ويشوف السجل (Logs).
+- **التثبيت على كل جهاز أندرويد** (دائم، أي شبكة):
+  - يدوي: الإعدادات ← الاتصالات ← مزيد من إعدادات الاتصال ← **DNS خاص** ← «اسم مضيف موفّر DNS الخاص» ← `<المعرّف>.dns.nextdns.io`.
+  - أو عبر adb (والجهاز موصّل): `adb shell settings put global private_dns_mode hostname` ثم `adb shell settings put global private_dns_specifier <المعرّف>.dns.nextdns.io`. (يثبت على الجهاز، ما يحتاج اتصال بعدها.)
+- **المشاهدة:** my.nextdns.io ← Logs: كل دومين وكم مرة، من جوال الوالد.
+- بديل أبسط فيه نفس الفكرة: Google Family Link / AirDroid يوريان المواقع المزارة + يحجبان.
